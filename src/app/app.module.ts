@@ -33,21 +33,22 @@ import { ContactDeleteComponent } from './contact-delete/contact-delete.componen
 import { ProductDeleteComponent } from './product-delete/product-delete.component';
 import { ChartsComponent } from './charts/charts.component';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
+import { MatFormFieldModule } from '@angular/material/form-field';
 
 registerLocaleData(localeEs);
 @NgModule({
   declarations: [
     AppComponent,
-    ContactHomeComponent,
-    ProductHomeComponent,
-    ContactDetailComponent,
-    ProductDetailComponent,
-    ContactUpdateComponent,
-    ProductUpdateComponent,
-    ContactNewComponent,
-    ProductNewComponent,
-    ContactDeleteComponent,
-    ProductDeleteComponent,
+    // ContactHomeComponent,
+    // ProductHomeComponent,
+    // ContactDetailComponent,
+    // ProductDetailComponent,
+    // ContactUpdateComponent,
+    // ProductUpdateComponent,
+    // ContactNewComponent,
+    // ProductNewComponent,
+    // ContactDeleteComponent,
+    // ProductDeleteComponent,
     ChartsComponent
   ],
   entryComponents:[ContactDeleteComponent],//indica que se abre por encima del resto
@@ -69,7 +70,8 @@ registerLocaleData(localeEs);
     ReactiveFormsModule,
     MatCheckboxModule,
     MatDialogModule,
-    NgxChartsModule
+    NgxChartsModule,
+    MatFormFieldModule
   ],
   providers: [
   {

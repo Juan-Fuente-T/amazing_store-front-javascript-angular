@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { ContactsService } from '../contacts.service';
 import { Router } from '@angular/router';
+import { Contact, NewContact } from '../models/types';
+
 
 /**
  * ContactNewComponent is responsible for creating a new contact.
@@ -21,7 +23,8 @@ export class ContactNewComponent {
   email!: string;
   product_type!: string;
 
-
+  isLoading = false;
+  errorMessage = '';
   /**
    * Constructor for ContactNewComponent.
    * Initializes the component with the service for contacting operations and the router for navigation purposes.
@@ -46,23 +49,33 @@ export class ContactNewComponent {
    * Then navigates back to the contacts page.
    */
   newContact(): void{
-    const contact = {
+    this.isLoading = true;
+    this.errorMessage = '';
+
+    const contact: NewContact = {
       name: this.name,
       surname: this.surname,
-      lastname: this.lastname,
       telephone: this.telephone,
       city: this.city,
       email: this.email,
       product_type: this.product_type
-    }
-    this.contactService.newContact(contact);
-    this.router.navigate(['/contacts']);
+    };
+    this.contactService.newContact(contact).subscribe({
+      next: () => {
+        this.router.navigate(['/contacts']);
+      },
+      error: (err) => {
+        console.error('Error creating contact:', err);
+        this.errorMessage = 'No se pudo crear el contacto. Inténtalo de nuevo.';
+        this.isLoading = false;
+      }
+    });
   }
  /**
    * Method to cancel the insertion process.
    * Navigates back to the contacts page without saving the new contact.
    */
-  cancelInsert(){
+  cancelInsert(): void {
     this.router.navigate(['/contacts']);
   }
 }

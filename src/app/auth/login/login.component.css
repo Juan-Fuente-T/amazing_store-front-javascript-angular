@@ -107,7 +107,7 @@ h1 {
   color: whitesmoke;
   font-size: 1.8rem;
   width: fit-content;
-  background-color: #5e35b195;
+  background-color: #2a3443c4;
   font-size: 2.5em;
   padding: 10px;
   border-radius: 6px;
@@ -134,7 +134,7 @@ h1 {
   margin-right: 20px;
   color: whitesmoke;
   font-size: 1.2rem;
-  background-color: #5e35b195;
+  background-color: #2a3443c4;
   text-align:right;
 }
 
@@ -169,7 +169,7 @@ h1 {
   border-radius: 5px;
   color: whitesmoke;
   font-size: 1.2rem;
-  background-color: #5e35b195;
+  background-color: #2a3443c4;
   margin-bottom: 8px;
 }
 
@@ -198,7 +198,7 @@ h1 {
 
 .login-form button {
   padding: 10px;
-  background-color: #5e35b1;
+  background-color: #1e293b;
   color: white;
   border: none;
   border-radius: 4px;
@@ -206,7 +206,7 @@ h1 {
 }
 
 .login-form button:hover {
-  background-color: #7e57c2;
+  background-color: #2a3443;
 }
 
 footer {

@@ -1,8 +1,12 @@
 a, button {
-  border: solid 1px whitesmoke;
+  border: solid 1px #f8fafc;
   border-radius: 4px;
   margin: 0 5px;
 }
 .spacer {
   flex: 1 1 auto;
+}
+.custom-toolbar {
+  background-color: #1e293b;
+  color: white;
 }

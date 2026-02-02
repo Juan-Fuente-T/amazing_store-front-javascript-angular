@@ -3,16 +3,8 @@ import { ContactsService } from '../contacts.service';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { ContactDeleteComponent } from '../contact-delete/contact-delete.component';
+import { Contact } from '../models/types'
 
-interface Contact {
-  id: number;
-  name: string; 
-  surname: string;
-  telephone: string;
-  email: string;
-  city: string;
-  product_type: string;
-}
 /**
  * ContactHomeComponent displays a list of contacts and allows actions such as editing details, viewing details, and deleting contacts.
  */

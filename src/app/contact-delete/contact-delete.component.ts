@@ -17,6 +17,7 @@ import { Router } from '@angular/router';
    */
 export class ContactDeleteComponent {
   contactId: number;
+  isDeleting = false;
 
   /**
    * Constructor for ContactDeleteComponent.
@@ -39,21 +40,26 @@ export class ContactDeleteComponent {
   ){
     this.contactId = data.contactId;
   }
- /**
-   * Placeholder method for lifecycle hook initialization.
-   * Currently empty but reserved for future use.
-   */
-  noOnInit(): void{}
   /**
    * Method called when the confirmation button is clicked.
    * Deletes the contact using the contact service, closes the dialog,
    * and navigates back to the contacts page.
    */
   confirm(): void{
-    this.contactService.deleteContact(this.contactId);
-    this.dialogRef.close();
-    this.router.navigateByUrl('/',{skipLocationChange: true}).then(() => {
-    this.router.navigate(['/contacts'])
+    this.isDeleting = true;
+
+    this.contactService.deleteContact(this.contactId).subscribe({
+      next: () => {
+        this.dialogRef.close(true);
+        this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
+          this.router.navigate(['/contacts']);
+        });
+      },
+      error: (err) => {
+        console.error('Error deleting contact:', err);
+        this.isDeleting = false;
+        // Podrías mostrar un mensaje de error aquí
+      }
     });
   }
 

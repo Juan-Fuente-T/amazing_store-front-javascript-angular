@@ -3,16 +3,8 @@ import { ProductsService } from '../products.service';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { ProductDeleteComponent } from '../product-delete/product-delete.component';
+import { Product }  from '../models/types'
 
-interface Product {
-  id: number;
-  name: string;
-  stock: number;
-  price: number;
-  active: boolean;
-  product_type: string;
-  date_added: string; // Date might be in string format
-}
 /**
  * ProductHomeComponent displays a list of products with options to view details, delete, or edit each product.
  * It also categorizes products by type and assigns colors to each category for better visualization.
@@ -70,7 +62,8 @@ export class ProductHomeComponent {
           if (productTypeComparison !== 0) {
             return productTypeComparison;
           }
-          return a.name.localeCompare(b.name);
+          // return a.name.localeCompare(b.name);
+          return (a.name ?? '').localeCompare(b.name ?? '')
         });
 
         // Obtener todos los tipos de productos únicos
@@ -128,7 +121,7 @@ export class ProductHomeComponent {
     const baseLightness = 90; // Base ligera
     const lightnessStep = 4; // Pequeños saltos en la intensidad
     const lightness = baseLightness - index * lightnessStep;
-    return `hsl(262, 52%, ${lightness}%)`;
+    return `hsl(217, 33%, ${lightness}%)`;
   }
 
   // getColorGradient(index: number, totalTypes: number): string {

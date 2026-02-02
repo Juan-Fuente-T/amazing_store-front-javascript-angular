@@ -9,7 +9,7 @@ table {
 }
 .mdc-data-table__table {
   min-width: 50%;
-  border: solid 1px #673ab7;
+  border: solid 1px #1e293b;
   border-radius: 6px;
 }
 .mat-mdc-row {
@@ -20,6 +20,6 @@ table {
 }
 #new-product {
   margin: 20px 0 0 40px;
-  border: solid 1px #673ab7;
+  border: solid 1px #1e293b;
   border-radius: 6px;
 }
